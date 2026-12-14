@@ -23,38 +23,54 @@ export function isClinicalAdviceQuestion(question: string): boolean {
   return CLINICAL_ADVICE_RE.test(question);
 }
 
+type RemoteProvider = Exclude<LlmProvider, 'local'>;
+
+interface ProviderEnvSpec {
+  apiKeyEnv: string;
+  modelEnv: string;
+  defaultModel: string;
+  normalizeModel?: (model: string) => string;
+}
+
+const PROVIDER_ENV_MAP: Record<RemoteProvider, ProviderEnvSpec> = {
+  openrouter: {
+    apiKeyEnv: 'OPENROUTER_API_KEY',
+    modelEnv: 'OPENROUTER_MODEL',
+    defaultModel: 'meta/muse-ember-1.1:free',
+    normalizeModel: (m) => m.replace(/^openrouter\//, ''),
+  },
+  gemini: {
+    apiKeyEnv: 'GEMINI_API_KEY',
+    modelEnv: 'GEMINI_MODEL',
+    defaultModel: 'gemini-2.5-flash',
+  },
+  openai: {
+    apiKeyEnv: 'OPENAI_API_KEY',
+    modelEnv: 'OPENAI_MODEL',
+    defaultModel: 'gpt-4.1-mini',
+  },
+  anthropic: {
+    apiKeyEnv: 'ANTHROPIC_API_KEY',
+    modelEnv: 'ANTHROPIC_MODEL',
+    defaultModel: 'claude-haiku-4-5-20251001',
+  },
+};
+
 export function resolveProviderConfig(env: NodeJS.ProcessEnv = process.env): SynthesizerConfig {
-  const requested = (env.LLM_PROVIDER ?? 'local').toLowerCase() as LlmProvider;
-  if (requested === 'openrouter' && env.OPENROUTER_API_KEY) {
-    const rawModel = env.OPENROUTER_MODEL || 'meta/muse-ember-1.1:free';
-    return {
-      provider: 'openrouter',
-      apiKey: env.OPENROUTER_API_KEY,
-      model: rawModel.replace(/^openrouter\//, ''),
-    };
+  const requested = (env.LLM_PROVIDER ?? 'local').toLowerCase() as RemoteProvider;
+  const spec = PROVIDER_ENV_MAP[requested];
+  const apiKey = spec ? env[spec.apiKeyEnv] : undefined;
+
+  if (!spec || !apiKey) {
+    return { provider: 'local', model: 'local-deterministic' };
   }
-  if (requested === 'gemini' && env.GEMINI_API_KEY) {
-    return {
-      provider: 'gemini',
-      apiKey: env.GEMINI_API_KEY,
-      model: env.GEMINI_MODEL || 'gemini-2.5-flash',
-    };
-  }
-  if (requested === 'openai' && env.OPENAI_API_KEY) {
-    return {
-      provider: 'openai',
-      apiKey: env.OPENAI_API_KEY,
-      model: env.OPENAI_MODEL || 'gpt-4.1-mini',
-    };
-  }
-  if (requested === 'anthropic' && env.ANTHROPIC_API_KEY) {
-    return {
-      provider: 'anthropic',
-      apiKey: env.ANTHROPIC_API_KEY,
-      model: env.ANTHROPIC_MODEL || 'claude-haiku-4-5-20251001',
-    };
-  }
-  return { provider: 'local', model: 'local-deterministic' };
+
+  const rawModel = env[spec.modelEnv] || spec.defaultModel;
+  return {
+    provider: requested,
+    apiKey,
+    model: spec.normalizeModel ? spec.normalizeModel(rawModel) : rawModel,
+  };
 }
 
 function buildSystemPrompt(lastVisitDate: string | null): string {
