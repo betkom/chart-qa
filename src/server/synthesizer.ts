@@ -17,7 +17,7 @@ export interface SynthesizerConfig {
 }
 
 const CLINICAL_ADVICE_RE =
-  /\b(should\s+i|recommend|what\s+dose|prescribe|diagnos(e|is)|start\s+them\s+on|restart\s+\w+\?|increase\s+the\s+dose|change\s+the\s+dose|treat(ment)?\s+plan\s+for|is\s+it\s+safe\s+to)\b/i;
+  /\b(should\s+i|would\s+you\s+recommend|do\s+you\s+recommend|what\s+dose\s+should|prescribe|diagnos(e|is)\s+(this|the)\s+patient|start\s+(them|the\s+patient)\s+on|restart\s+\w+\?|increase\s+the\s+dose|change\s+the\s+dose|is\s+it\s+safe\s+to)\b/i;
 
 export function isClinicalAdviceQuestion(question: string): boolean {
   return CLINICAL_ADVICE_RE.test(question);
@@ -254,7 +254,7 @@ function synthesizeLocally(
       const refs = stopNote ? [medEvidence.refId, stopNote.refId] : [medEvidence.refId];
       if (med.stopReason || stopNote) {
         claims.push({
-          text: `${med.name} ${med.dose} was stopped on ${med.stopDate ?? med.lastUpdated}${med.stopReason ? ` due to ${med.stopReason}` : ''}.`,
+          text: `${med.name} ${med.dose} was stopped on ${med.stopDate ?? med.lastUpdated}${med.stopReason ? ` due to ${med.stopReason}` : ''}.${stopNote ? ` (${stopNote.snippet})` : ''}`,
           citationIds: refs,
           status: 'supported',
         });
@@ -265,6 +265,13 @@ function synthesizeLocally(
           status: 'supported',
         });
         gaps.push(`The available chart does not document why ${med.name} was stopped.`);
+      }
+      for (const note of noteMatches.filter((n) => n.refId !== stopNote?.refId).slice(0, 2)) {
+        claims.push({
+          text: `${note.title}: ${note.snippet}`,
+          citationIds: [note.refId],
+          status: 'supported',
+        });
       }
       continue;
     }
