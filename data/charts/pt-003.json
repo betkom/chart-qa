@@ -1,0 +1,128 @@
+{
+  "id": "pt-003",
+  "name": "Evelyn Brooks",
+  "dob": "1951-11-09",
+  "mrn": "MRN-41203",
+  "summary": "74F with new-onset AFib (interim ED visit), declining hemoglobin trend, penicillin anaphylaxis.",
+  "notes": [
+    {
+      "id": "note-2026-03-15",
+      "date": "2026-03-15",
+      "encounterType": "pcp",
+      "title": "Primary Care Annual Visit",
+      "author": "Dr. Priya Nair, MD",
+      "passages": [
+        {
+          "id": "p1",
+          "section": "Allergies & History",
+          "text": "Severe penicillin allergy (anaphylaxis). History of hypertension and mild anemia. Denies palpitations, syncope, or melena."
+        },
+        {
+          "id": "p2",
+          "section": "Assessment & Plan",
+          "text": "Continue Aspirin 81 mg daily for primary prevention and Hydrochlorothiazide 25 mg daily. Hemoglobin mildly lower at 11.9 g/dL; recheck CBC in 3 months."
+        }
+      ]
+    },
+    {
+      "id": "note-2026-04-02-ed",
+      "date": "2026-04-02",
+      "encounterType": "ed",
+      "title": "Emergency Department Discharge Summary",
+      "author": "Dr. Marcus Reed, MD",
+      "passages": [
+        {
+          "id": "p1",
+          "section": "Hospital Course",
+          "text": "74F presented with 6 hours of palpitations and lightheadedness. ECG showed new-onset atrial fibrillation with RVR (HR 132). Rate controlled with IV metoprolol and transitioned to oral Metoprolol succinate 50 mg daily."
+        },
+        {
+          "id": "p2",
+          "section": "Discharge Medications & Plan",
+          "text": "Started Apixaban 5 mg BID (CHA2DS2-VASc 4). Stopped Aspirin 81 mg daily to reduce bleeding risk on anticoagulation. Ordered outpatient transthoracic echocardiogram and cardiology follow-up (results pending)."
+        },
+        {
+          "id": "p3",
+          "section": "Labs",
+          "text": "CBC notable for hemoglobin 10.6 g/dL (down from 11.9 in March). No active GI bleeding reported; PCP to evaluate anemia urgently."
+        }
+      ]
+    }
+  ],
+  "medications": [
+    {
+      "id": "med-201",
+      "name": "Aspirin",
+      "dose": "81 mg",
+      "frequency": "once daily",
+      "status": "stopped",
+      "startDate": "2021-01-10",
+      "stopDate": "2026-04-02",
+      "lastUpdated": "2026-04-02",
+      "source": "med_list",
+      "stopReason": "Reduce bleeding risk after starting Apixaban"
+    },
+    {
+      "id": "med-202",
+      "name": "Apixaban",
+      "dose": "5 mg",
+      "frequency": "twice daily",
+      "status": "active",
+      "startDate": "2026-04-02",
+      "lastUpdated": "2026-04-02",
+      "source": "med_list"
+    },
+    {
+      "id": "med-203",
+      "name": "Metoprolol succinate",
+      "dose": "50 mg",
+      "frequency": "once daily",
+      "status": "active",
+      "startDate": "2026-04-02",
+      "lastUpdated": "2026-04-02",
+      "source": "med_list"
+    },
+    {
+      "id": "med-204",
+      "name": "Hydrochlorothiazide",
+      "dose": "25 mg",
+      "frequency": "once daily",
+      "status": "active",
+      "startDate": "2020-08-12",
+      "lastUpdated": "2026-03-15",
+      "source": "med_list"
+    }
+  ],
+  "labs": [
+    {
+      "id": "lab-201",
+      "panel": "CBC",
+      "testName": "Hemoglobin",
+      "value": "12.8",
+      "unit": "g/dL",
+      "referenceRange": "12.0-15.5",
+      "flag": "normal",
+      "date": "2026-01-12"
+    },
+    {
+      "id": "lab-202",
+      "panel": "CBC",
+      "testName": "Hemoglobin",
+      "value": "11.9",
+      "unit": "g/dL",
+      "referenceRange": "12.0-15.5",
+      "flag": "low",
+      "date": "2026-03-15"
+    },
+    {
+      "id": "lab-203",
+      "panel": "CBC",
+      "testName": "Hemoglobin",
+      "value": "10.6",
+      "unit": "g/dL",
+      "referenceRange": "12.0-15.5",
+      "flag": "low",
+      "date": "2026-04-02"
+    }
+  ]
+}

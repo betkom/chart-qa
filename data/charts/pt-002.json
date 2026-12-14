@@ -1,0 +1,143 @@
+{
+  "id": "pt-002",
+  "name": "David Alvarez",
+  "dob": "1966-03-22",
+  "mrn": "MRN-40915",
+  "summary": "60M with HTN, T2DM, HLD. Lookalike Lisinopril date with pt-001, declined statin, undocumented Metformin stop reason.",
+  "notes": [
+    {
+      "id": "note-2026-03-01",
+      "date": "2026-03-01",
+      "encounterType": "pcp",
+      "title": "Primary Care Follow-up",
+      "author": "Dr. Hannah Cho, MD",
+      "passages": [
+        {
+          "id": "p1",
+          "section": "HPI",
+          "text": "60M here for HTN, T2DM, and HLD review. Denies CP, DOE, or orthopnea. Tolerating Lisinopril 20 mg QD without cough."
+        },
+        {
+          "id": "p2",
+          "section": "Assessment & Plan",
+          "text": "HLD: LDL elevated at 158 mg/dL. Discussed initiating Atorvastatin 20 mg QHS; patient declined due to concern about muscle aches. Will revisit lifestyle changes at next visit."
+        }
+      ]
+    },
+    {
+      "id": "note-2026-04-04",
+      "date": "2026-04-04",
+      "encounterType": "urgent_care",
+      "title": "Urgent Care Visit",
+      "author": "Dr. Samira Patel, MD",
+      "passages": [
+        {
+          "id": "p1",
+          "section": "HPI",
+          "text": "Presented with acute mild upper lip swelling starting this morning. Denies tongue swelling, stridor, or SOB."
+        },
+        {
+          "id": "p2",
+          "section": "Assessment & Plan",
+          "text": "Suspected ACE-inhibitor-induced angioedema. Stopped Lisinopril 20 mg daily immediately and added ACE inhibitors to allergy list. Prescribed Amlodipine 5 mg QD for HTN."
+        }
+      ]
+    },
+    {
+      "id": "note-2026-04-12",
+      "date": "2026-04-12",
+      "encounterType": "pcp",
+      "title": "Primary Care Follow-up",
+      "author": "Dr. Hannah Cho, MD",
+      "passages": [
+        {
+          "id": "p1",
+          "section": "HPI",
+          "text": "Follow-up after urgent care visit. Lip swelling fully resolved. Reports he started Amlodipine 5 mg QD 1 week ago and is tolerating it well with no ankle swelling."
+        },
+        {
+          "id": "p2",
+          "section": "Assessment & Plan",
+          "text": "HTN: BP 134/82 today on Amlodipine 5 mg QD. Continue Amlodipine; avoid all ACE inhibitors permanently. T2DM: A1c 7.4%; will review diabetes medications at next f/u in 3 mo."
+        }
+      ]
+    }
+  ],
+  "medications": [
+    {
+      "id": "med-101",
+      "name": "Lisinopril",
+      "dose": "20 mg",
+      "frequency": "once daily",
+      "status": "stopped",
+      "startDate": "2023-11-10",
+      "stopDate": "2026-04-04",
+      "lastUpdated": "2026-04-04",
+      "source": "med_list",
+      "stopReason": "Suspected ACE-inhibitor angioedema (lip swelling)"
+    },
+    {
+      "id": "med-102",
+      "name": "Amlodipine",
+      "dose": "5 mg",
+      "frequency": "once daily",
+      "status": "active",
+      "startDate": "2026-04-05",
+      "lastUpdated": "2026-04-12",
+      "source": "med_list"
+    },
+    {
+      "id": "med-103",
+      "name": "Metformin",
+      "dose": "500 mg",
+      "frequency": "twice daily",
+      "status": "stopped",
+      "startDate": "2022-05-01",
+      "stopDate": "2026-03-18",
+      "lastUpdated": "2026-03-18",
+      "source": "med_list"
+    },
+    {
+      "id": "med-104",
+      "name": "Atorvastatin",
+      "dose": "20 mg",
+      "frequency": "nightly",
+      "status": "declined",
+      "lastUpdated": "2026-03-01",
+      "source": "note_order",
+      "notes": "Patient declined initiation due to concern about muscle aches."
+    }
+  ],
+  "labs": [
+    {
+      "id": "lab-101",
+      "panel": "Lipid Panel",
+      "testName": "LDL Cholesterol",
+      "value": "158",
+      "unit": "mg/dL",
+      "referenceRange": "<100",
+      "flag": "high",
+      "date": "2026-02-26"
+    },
+    {
+      "id": "lab-102",
+      "panel": "Diabetes",
+      "testName": "Hemoglobin A1c",
+      "value": "6.8",
+      "unit": "%",
+      "referenceRange": "<5.7",
+      "flag": "high",
+      "date": "2025-12-10"
+    },
+    {
+      "id": "lab-103",
+      "panel": "Diabetes",
+      "testName": "Hemoglobin A1c",
+      "value": "7.4",
+      "unit": "%",
+      "referenceRange": "<5.7",
+      "flag": "high",
+      "date": "2026-04-10"
+    }
+  ]
+}

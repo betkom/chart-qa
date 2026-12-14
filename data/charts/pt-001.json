@@ -1,0 +1,179 @@
+{
+  "id": "pt-001",
+  "name": "Margaret Chen",
+  "dob": "1958-07-14",
+  "mrn": "MRN-40182",
+  "summary": "67F with HTN, CKD stage 2-3, osteoarthritis. Recent ACE-i switch and interim labs/phone call.",
+  "notes": [
+    {
+      "id": "note-2026-02-10",
+      "date": "2026-02-10",
+      "encounterType": "pcp",
+      "title": "Primary Care Follow-up",
+      "author": "Dr. Priya Nair, MD",
+      "passages": [
+        {
+          "id": "p1",
+          "section": "HPI",
+          "text": "Patient presents for routine HTN follow-up. Reports mild dry cough for 3 weeks. Denies chest pain, SOB, or lower extremity edema."
+        },
+        {
+          "id": "p2",
+          "section": "Assessment & Plan",
+          "text": "HTN: Continue Lisinopril 10 mg QD; monitor cough. CKD stage 2 stable on prior labs (Cr 1.0, eGFR 62). Recheck BMP in 2 months."
+        }
+      ]
+    },
+    {
+      "id": "note-2026-04-04",
+      "date": "2026-04-04",
+      "encounterType": "pcp",
+      "title": "Primary Care Follow-up",
+      "author": "Dr. Priya Nair, MD",
+      "passages": [
+        {
+          "id": "p1",
+          "section": "HPI",
+          "text": "Returns for persistent dry cough disrupting sleep. Denies chest pain, SOB, fever, or orthopnea. Reports BP well controlled on home readings."
+        },
+        {
+          "id": "p2",
+          "section": "Assessment & Plan",
+          "text": "HTN / ACE-i cough: Stopped Lisinopril 10 mg daily today due to persistent dry cough. Started Losartan 50 mg daily as replacement."
+        },
+        {
+          "id": "p3",
+          "section": "Assessment & Plan",
+          "text": "CKD stage 2 stable (carried forward from prior note). Ordered repeat CMP in 1 week to monitor potassium and creatinine after ARB initiation."
+        }
+      ]
+    },
+    {
+      "id": "note-2026-04-06-add",
+      "date": "2026-04-06",
+      "encounterType": "addendum",
+      "title": "Addendum to 2026-04-04 Primary Care Follow-up",
+      "author": "Dr. Priya Nair, MD",
+      "amendsNoteId": "note-2026-04-04",
+      "passages": [
+        {
+          "id": "p1",
+          "section": "Addendum",
+          "text": "Correction to HPI: Patient uploaded home BP log after visit. Average home BP over the past 2 weeks was 142/86 mmHg (not well controlled as initially noted)."
+        }
+      ]
+    },
+    {
+      "id": "note-2026-04-11-phone",
+      "date": "2026-04-11",
+      "encounterType": "phone",
+      "title": "Nurse Triage Phone Note",
+      "author": "Jordan Ellis, RN",
+      "passages": [
+        {
+          "id": "p1",
+          "section": "Call Summary",
+          "text": "Patient called reporting mild lightheadedness when standing since starting Losartan 1 week ago. Cough has mostly resolved. Advised to check sitting and standing BP and discuss at upcoming visit."
+        }
+      ]
+    }
+  ],
+  "medications": [
+    {
+      "id": "med-001",
+      "name": "Lisinopril",
+      "dose": "10 mg",
+      "frequency": "once daily",
+      "status": "active",
+      "startDate": "2024-09-01",
+      "lastUpdated": "2026-04-11",
+      "source": "med_list",
+      "notes": "Still listed as active on outpatient medication reconciliation list."
+    },
+    {
+      "id": "med-002",
+      "name": "Losartan",
+      "dose": "50 mg",
+      "frequency": "once daily",
+      "status": "active",
+      "startDate": "2026-04-04",
+      "lastUpdated": "2026-04-11",
+      "source": "med_list",
+      "notes": "Started as replacement for ACE inhibitor."
+    },
+    {
+      "id": "med-003",
+      "name": "Ibuprofen",
+      "dose": "400 mg",
+      "frequency": "PRN knee pain",
+      "status": "stopped",
+      "startDate": "2025-06-15",
+      "stopDate": "2026-02-10",
+      "lastUpdated": "2026-02-10",
+      "source": "med_list",
+      "stopReason": "CKD / renal protection"
+    }
+  ],
+  "labs": [
+    {
+      "id": "lab-001",
+      "panel": "BMP",
+      "testName": "Creatinine",
+      "value": "1.0",
+      "unit": "mg/dL",
+      "referenceRange": "0.6-1.1",
+      "flag": "normal",
+      "date": "2026-02-05"
+    },
+    {
+      "id": "lab-002",
+      "panel": "BMP",
+      "testName": "eGFR",
+      "value": "62",
+      "unit": "mL/min/1.73m2",
+      "referenceRange": ">=60",
+      "flag": "normal",
+      "date": "2026-02-05"
+    },
+    {
+      "id": "lab-003",
+      "panel": "BMP",
+      "testName": "Potassium",
+      "value": "4.3",
+      "unit": "mmol/L",
+      "referenceRange": "3.5-5.0",
+      "flag": "normal",
+      "date": "2026-02-05"
+    },
+    {
+      "id": "lab-004",
+      "panel": "CMP",
+      "testName": "Creatinine",
+      "value": "1.4",
+      "unit": "mg/dL",
+      "referenceRange": "0.6-1.1",
+      "flag": "high",
+      "date": "2026-04-10"
+    },
+    {
+      "id": "lab-005",
+      "panel": "CMP",
+      "testName": "eGFR",
+      "value": "48",
+      "unit": "mL/min/1.73m2",
+      "referenceRange": ">=60",
+      "flag": "low",
+      "date": "2026-04-10"
+    },
+    {
+      "id": "lab-006",
+      "panel": "CMP",
+      "testName": "Potassium",
+      "value": "5.2",
+      "unit": "mmol/L",
+      "referenceRange": "3.5-5.0",
+      "flag": "high",
+      "date": "2026-04-10"
+    }
+  ]
+}
