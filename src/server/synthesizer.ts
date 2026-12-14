@@ -8,7 +8,7 @@ import {
 } from '../shared/schemas.js';
 import type { RetrievalResult } from './retriever.js';
 
-export type LlmProvider = 'local' | 'gemini' | 'openai' | 'anthropic';
+export type LlmProvider = 'local' | 'openrouter' | 'gemini' | 'openai' | 'anthropic';
 
 export interface SynthesizerConfig {
   provider: LlmProvider;
@@ -25,6 +25,14 @@ export function isClinicalAdviceQuestion(question: string): boolean {
 
 export function resolveProviderConfig(env: NodeJS.ProcessEnv = process.env): SynthesizerConfig {
   const requested = (env.LLM_PROVIDER ?? 'local').toLowerCase() as LlmProvider;
+  if (requested === 'openrouter' && env.OPENROUTER_API_KEY) {
+    const rawModel = env.OPENROUTER_MODEL || 'meta/muse-ember-1.1:free';
+    return {
+      provider: 'openrouter',
+      apiKey: env.OPENROUTER_API_KEY,
+      model: rawModel.replace(/^openrouter\//, ''),
+    };
+  }
   if (requested === 'gemini' && env.GEMINI_API_KEY) {
     return {
       provider: 'gemini',
@@ -72,33 +80,47 @@ function formatEvidenceBlock(items: EvidenceItem[]): string {
 function extractJsonText(raw: string): string {
   const trimmed = raw.trim();
   const fenced = trimmed.match(/```(?:json)?\s*([\s\S]*?)```/i);
-  return fenced ? fenced[1].trim() : trimmed;
+  const candidate = fenced ? fenced[1].trim() : trimmed;
+  const start = candidate.indexOf('{');
+  const end = candidate.lastIndexOf('}');
+  return start !== -1 && end > start ? candidate.slice(start, end + 1) : candidate;
 }
 
-async function callOpenAi(
+async function callOpenAiCompatible(
+  url: string,
   config: SynthesizerConfig,
   systemPrompt: string,
   userPrompt: string,
   signal?: AbortSignal,
+  extraHeaders: Record<string, string> = {},
+  useJsonFormat = true,
 ): Promise<ModelOutput> {
-  const res = await fetch('https://api.openai.com/v1/chat/completions', {
+  const body: Record<string, unknown> = {
+    model: config.model,
+    temperature: 0,
+    messages: [
+      { role: 'system', content: systemPrompt },
+      { role: 'user', content: userPrompt },
+    ],
+  };
+  if (useJsonFormat) {
+    body.response_format = { type: 'json_object' };
+  }
+
+  const res = await fetch(url, {
     method: 'POST',
     signal,
     headers: {
       'Content-Type': 'application/json',
       Authorization: `Bearer ${config.apiKey}`,
+      ...extraHeaders,
     },
-    body: JSON.stringify({
-      model: config.model,
-      temperature: 0,
-      response_format: { type: 'json_object' },
-      messages: [
-        { role: 'system', content: systemPrompt },
-        { role: 'user', content: userPrompt },
-      ],
-    }),
+    body: JSON.stringify(body),
   });
-  if (!res.ok) throw new Error(`OpenAI API error: ${res.status}`);
+  if (!res.ok) {
+    const detail = await res.text().catch(() => '');
+    throw new Error(`${config.provider} API error (${res.status}): ${detail.slice(0, 200)}`);
+  }
   const data = (await res.json()) as { choices: Array<{ message: { content: string } }> };
   return ModelOutputSchema.parse(JSON.parse(extractJsonText(data.choices[0].message.content)));
 }
@@ -393,8 +415,25 @@ export async function synthesizeAnswer(
     .filter(Boolean)
     .join('\n');
 
+  if (config.provider === 'openrouter') {
+    return callOpenAiCompatible(
+      'https://openrouter.ai/api/v1/chat/completions',
+      config,
+      systemPrompt,
+      userPrompt,
+      signal,
+      { 'X-Title': 'Chart Q&A Pilot' },
+      false,
+    );
+  }
   if (config.provider === 'openai') {
-    return callOpenAi(config, systemPrompt, userPrompt, signal);
+    return callOpenAiCompatible(
+      'https://api.openai.com/v1/chat/completions',
+      config,
+      systemPrompt,
+      userPrompt,
+      signal,
+    );
   }
   if (config.provider === 'gemini') {
     return callGemini(config, systemPrompt, userPrompt, signal);

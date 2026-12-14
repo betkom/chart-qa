@@ -16,6 +16,7 @@ npm run dev
 ### Using a Live LLM Provider
 
 Set `LLM_PROVIDER` and the matching API key in `.env`:
+- `LLM_PROVIDER=openrouter` + `OPENROUTER_API_KEY=...` (default model: `meta/muse-ember-1.1:free`)
 - `LLM_PROVIDER=gemini` + `GEMINI_API_KEY=...`
 - `LLM_PROVIDER=openai` + `OPENAI_API_KEY=...`
 - `LLM_PROVIDER=anthropic` + `ANTHROPIC_API_KEY=...`
